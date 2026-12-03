@@ -1,4 +1,16 @@
+
 ---
 const { img, alt } = Astro.props;
+const BASE = import.meta.env.BASE_URL;
 ---
-<div class="fig rv"><img src={`/images/${img}.svg`} alt={alt} width="1200" height="800" loading="lazy" decoding="async" /></div>
+
+<div class="fig rv">
+  <img
+    src={`${BASE}images/${img}.svg`}
+    alt={alt}
+    width="1200"
+    height="800"
+    loading="lazy"
+    decoding="async"
+  />
+</div>

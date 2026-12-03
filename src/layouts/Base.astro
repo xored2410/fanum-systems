@@ -1,37 +1,161 @@
+
 ---
 import '../styles/global.css';
 import { NAV } from '../data/site';
+
 const { title, description } = Astro.props;
+
+const BASE = import.meta.env.BASE_URL;
 const p = Astro.url.pathname.replace(/\/$/, '') || '/';
-const svc = ['/usluge', '/dijagnostika', '/elektronika', '/softver'].includes(p);
-const full = title === 'Početna' ? 'FANUM SYSTEMS | Automobilska tehnologija' : `${title} | FANUM SYSTEMS`;
+
+const svc = [
+  '/usluge',
+  '/dijagnostika',
+  '/elektronika',
+  '/softver'
+].some(path => p === `${BASE.replace(/\/$/, '')}${path}` || p === path);
+
+const full = title === 'Početna'
+  ? 'FANUM SYSTEMS | Automobilska tehnologija'
+  : `${title} | FANUM SYSTEMS`;
+
+const homeUrl = BASE;
+const pageUrl = (path) => `${BASE}${path.replace(/^\/+|\/+$/g, '')}/`;
+const navUrl = (path) => path === '/' ? homeUrl : pageUrl(path);
 ---
+
 <!doctype html>
 <html lang="sr-Latn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{full}</title><meta name="description" content={description}>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{full}</title>
+  <meta name="description" content={description}>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap"
+  >
 </head>
+
 <body>
-<header id="hd"><div class="w nav">
-<a href="/" class="logo" aria-label="FANUM SYSTEMS, početna"><i></i>FANUM <span>SYSTEMS</span></a>
-<nav aria-label="Glavna navigacija"><button id="mb" aria-expanded="false" aria-controls="mn">Meni</button>
-<ul id="mn">{NAV.map(([h, t]) => <li><a class:list={['l', { on: h === p || (h === '/usluge' && svc) }]} href={h}>{t}</a></li>)}
-<li><a class="btn p" href="/kontakt">Zatražite ponudu</a></li></ul></nav></div></header>
-<main><slot /></main>
-<footer><div class="w"><div class="g4">
-<div><a href="/" class="logo"><i></i>FANUM <span>SYSTEMS</span></a><p style="margin-top:16px;font-size:.93rem">Nezavisna inicijativa usmerena na automobilsku dijagnostiku, elektroniku i softverska rešenja.</p></div>
-<div><h3>Navigacija</h3>{NAV.map(([h, t]) => <a href={h}>{t}</a>)}</div>
-<div><h3>Usluge</h3><a href="/dijagnostika">Automobilska dijagnostika</a><a href="/elektronika">Elektronika i programiranje</a><a href="/softver">Softverska rešenja</a></div>
-<div><h3>Kontakt</h3><a>[BROJ TELEFONA]</a><a>[EMAIL ADRESA]</a><a>Srbija</a><a href="#">[INSTAGRAM LINK]</a></div>
-</div><p style="margin:40px 0 0;font-size:.85rem">© 2026 FANUM SYSTEMS. Sva prava zadržana.</p></div></footer>
-<script>
-const hd = document.getElementById('hd'), mb = document.getElementById('mb'), mn = document.getElementById('mn');
-addEventListener('scroll', () => hd!.classList.toggle('s', scrollY > 20), { passive: true });
-mb!.addEventListener('click', () => mb!.setAttribute('aria-expanded', String(mn!.classList.toggle('o'))));
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
-document.querySelectorAll('.rv').forEach(x => io.observe(x));
-</script>
-</body></html>
+  <header id="hd">
+    <div class="w nav">
+      <a href={homeUrl} class="logo" aria-label="FANUM SYSTEMS, početna">
+        <i></i>FANUM <span>SYSTEMS</span>
+      </a>
+
+      <nav aria-label="Glavna navigacija">
+        <button id="mb" aria-expanded="false" aria-controls="mn">
+          Meni
+        </button>
+
+        <ul id="mn">
+          {NAV.map(([h, t]) => (
+            <li>
+              <a
+                class:list={[
+                  'l',
+                  {
+                    on:
+                      navUrl(h).replace(/\/$/, '') === p ||
+                      (h === '/usluge' && svc)
+                  }
+                ]}
+                href={navUrl(h)}
+              >
+                {t}
+              </a>
+            </li>
+          ))}
+
+          <li>
+            <a class="btn p" href={pageUrl('kontakt')}>
+              Zatražite ponudu
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer>
+    <div class="w">
+      <div class="g4">
+
+        <div>
+          <a href={homeUrl} class="logo">
+            <i></i>FANUM <span>SYSTEMS</span>
+          </a>
+
+          <p style="margin-top:16px;font-size:.93rem">
+            Nezavisna inicijativa usmerena na automobilsku dijagnostiku,
+            elektroniku i softverska rešenja.
+          </p>
+        </div>
+
+        <div>
+          <h3>Navigacija</h3>
+          {NAV.map(([h, t]) => (
+            <a href={navUrl(h)}>{t}</a>
+          ))}
+        </div>
+
+        <div>
+          <h3>Usluge</h3>
+          <a href={pageUrl('dijagnostika')}>Automobilska dijagnostika</a>
+          <a href={pageUrl('elektronika')}>Elektronika i programiranje</a>
+          <a href={pageUrl('softver')}>Softverska rešenja</a>
+        </div>
+
+        <div>
+          <h3>Kontakt</h3>
+          <a>[BROJ TELEFONA]</a>
+          <a>[EMAIL ADRESA]</a>
+          <a>Srbija</a>
+          <a href="#">[INSTAGRAM LINK]</a>
+        </div>
+
+      </div>
+
+      <p style="margin:40px 0 0;font-size:.85rem">
+        © 2026 FANUM SYSTEMS. Sva prava zadržana.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const hd = document.getElementById('hd');
+    const mb = document.getElementById('mb');
+    const mn = document.getElementById('mn');
+
+    addEventListener('scroll', () => {
+      hd?.classList.toggle('s', scrollY > 20);
+    }, { passive: true });
+
+    mb?.addEventListener('click', () => {
+      const opened = mn?.classList.toggle('o') ?? false;
+      mb.setAttribute('aria-expanded', String(opened));
+    });
+
+    const io = new IntersectionObserver(
+      es => es.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      }),
+      { threshold: .1 }
+    );
+
+    document.querySelectorAll('.rv').forEach(x => io.observe(x));
+  </script>
+</body>
+</html>
