@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Fig from '../components/Fig.astro';
+import Icon from '../components/Icon.astro';
+import { DIVISIONS, NOTE } from '../data/site';
+---
+<Base title="Usluge" description="Pregled usluga FANUM SYSTEMS: dijagnostika, elektronika i programiranje, softverska i tehnička rešenja.">
+<PageHead title="Usluge" text="Tri poslovne celine: dijagnostika, elektronika i softver." img="workstation" alt="Radna stanica sa dijagnostičkim grafikonima" />
+<section style="padding-top:20px"><div class="w">{DIVISIONS.map((v, i) => <div class:list={['split', { r: i % 2 }]} style="margin-bottom:80px">{i % 2 ? <><div class="rv"><Icon k={v.icon} /><h2 style="font-size:2rem">{v.title}</h2><p>{v.text}</p><ul style="color:var(--mu)">{v.items.map(x => <li>{x}</li>)}</ul><a class="lk" href={`/${v.slug}`}>Detaljnije o usluzi</a></div><Fig img={v.img} alt={v.alt} /></> : <><Fig img={v.img} alt={v.alt} /><div class="rv"><Icon k={v.icon} /><h2 style="font-size:2rem">{v.title}</h2><p>{v.text}</p><ul style="color:var(--mu)">{v.items.map(x => <li>{x}</li>)}</ul><a class="lk" href={`/${v.slug}`}>Detaljnije o usluzi</a></div></>}</div>)}
+<div class="note">{NOTE}</div></div></section>
+</Base>

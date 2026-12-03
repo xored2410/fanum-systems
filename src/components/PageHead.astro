@@ -1,0 +1,5 @@
+---
+const { title, text, img = 'hero', alt = '', hero = false } = Astro.props;
+---
+<section class:list={['ph', { hero }]}><img src={`/images/${img}.svg`} alt={alt} width="1200" height="800" fetchpriority="high" />
+<div class="w"><h1>{title}</h1><p style="max-width:44ch">{text}</p><slot /></div></section>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Fig from '../components/Fig.astro';
+import Cta from '../components/Cta.astro';
+const v = [['Analiza', 'Svaki problem počinje podacima, a ne pretpostavkama.'], ['Učenje', 'Automobilska tehnologija se brzo menja, pa se i mi stalno razvijamo.'], ['Iskrenost', 'Jasno kažemo šta je moguće za konkretno vozilo, a šta nije.']];
+---
+<Base title="O nama" description="FANUM SYSTEMS je nezavisna inicijativa usmerena na automobilsku tehnologiju, dijagnostiku i softverska rešenja.">
+<PageHead title="Tehnologija zahteva znanje. Preciznost zahteva iskustvo." text="FANUM SYSTEMS je nezavisna inicijativa usmerena na automobilsku tehnologiju, sa fokusom na dijagnostiku, elektronske sisteme i softverska rešenja. Naš pristup zasniva se na tehničkoj analizi, kontinuiranom učenju i primeni savremenih tehnologija." img="wiring" alt="Električna šema vozila" />
+<section style="padding-top:20px"><div class="w"><div class="g3">{v.map(([t, d]) => <div class="card rv"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}</div><div class="split" style="margin-top:60px"><Fig img="workshop" alt="Radionica sa dijagnostičkom opremom" /><Fig img="ecu" alt="Upravljačka jedinica" /></div></div></section>
+<Cta h="Razgovarajmo o vašem vozilu." p="Predstavite nam tehnički problem ili potrebu vašeg servisa." b="Kontaktirajte nas" />
+</Base>

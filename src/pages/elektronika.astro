@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Fig from '../components/Fig.astro';
+import Cta from '../components/Cta.astro';
+import { DIVISIONS, NOTE } from '../data/site';
+---
+<Base title="Automobilska elektronika i programiranje" description="Dijagnostika ECU jedinica, programiranje, popravka elektronskih modula i ploča, CAN/LIN komunikacija.">
+<PageHead title="Automobilska elektronika i programiranje" text="Upravljačke jedinice, elektronske ploče i memorija." img="pcb" alt="Štampana ploča automobilske elektronike" />
+<section style="padding-top:20px"><div class="w"><div class="split"><Fig img="ecu" alt="Upravljačka jedinica sa pinovima" /><div class="rv"><h2>Elektronika vozila u celini.</h2><p>Upravljačke jedinice razmenjuju podatke preko CAN/LIN magistrala, a dijagnostički sistem im pristupa kroz dijagnostički priključak. Kvar može biti u senzoru, vezi, modulu ili softveru, a svaki nivo traži drugačiji alat.</p></div></div>
+<div class="split r" style="margin-top:60px"><Fig img="canbus" alt="Šema CAN magistrale sa povezanim modulima" /><div class="rv"><h2>Moduli, magistrala, dijagnostika.</h2><p>Šema prikazuje kako više modula deli istu magistralu i zašto je komunikacija prvi korak u elektronskoj dijagnostici.</p></div></div>
+<h2 style="margin-top:80px">Dostupne usluge</h2><div class="g3" style="margin-top:24px">{DIVISIONS[1].items.map(x => <div class="card rv"><span class="tag">Usluga</span><h3 style="margin:0;font-size:1.05rem">{x}</h3></div>)}</div>
+<h2 style="margin-top:80px">Napredne specijalizacije</h2><div class="g3" style="margin-top:24px">{['Napredno ECU programiranje', 'ECU kalibracija i remap', 'ADAS sistemi'].map(x => <div class="card rv"><span class="tag f">U razvoju</span><h3 style="margin:0">{x}</h3></div>)}</div><div class="note">{NOTE}</div></div></section>
+<Cta h="Imate neispravan modul?" p="Pošaljite nam podatke o vozilu i upravljačkoj jedinici." b="Kontaktirajte nas" />
+</Base>

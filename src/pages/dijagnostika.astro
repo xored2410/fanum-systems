@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Fig from '../components/Fig.astro';
+import Cta from '../components/Cta.astro';
+import Icon from '../components/Icon.astro';
+import { NOTE } from '../data/site';
+const f = [['Dijagnostika svih sistema', 'Pregled svih dostupnih upravljačkih jedinica u vozilu.'], ['Analiza kodova grešaka', 'Tumačenje kodova u kontekstu stvarnog stanja vozila.'], ['Parametri uživo', 'Praćenje stvarnih vrednosti senzora i aktuatora u radu.'], ['Aktivacioni testovi', 'Provera ispravnosti izvršnih elemenata.'], ['Servisne funkcije', 'Resetovanja, kalibracije i servisne procedure.'], ['Kodiranje i ažuriranja', 'Adaptacije, kodiranje i podržana softverska ažuriranja.']];
+const steps = ['Prijem vozila i opis problema.', 'Povezivanje dijagnostičke opreme.', 'Očitavanje sistema i analiza podataka.', 'Identifikacija mogućih uzroka.', 'Predlog daljih koraka i izveštaj.'];
+---
+<Base title="Automobilska dijagnostika" description="Dijagnostika svih dostupnih sistema vozila, analiza grešaka, parametri uživo, kodiranje i softverska ažuriranja.">
+<PageHead title="Automobilska dijagnostika" text="Dijagnostika i softver za savremena vozila." img="hero" alt="Vozilo povezano sa dijagnostičkim sistemom" />
+<section style="padding-top:20px"><div class="w"><div class="g3">{f.map(([t, d]) => <div class="card rv"><Icon k="d" /><h3>{t}</h3><p style="margin:0">{d}</p></div>)}</div>
+<div class="split" style="margin-top:80px"><div class="rv"><h2>Očitavanje kodova nije dijagnostika.</h2><p>Kod greške pokazuje gde je sistem registrovao odstupanje, ali ne i zašto. Prava dijagnostika povezuje kodove, parametre uživo, testove i stanje vozila kako bi se došlo do uzroka, a ne samo do simptoma.</p></div><Fig img="dashboard" alt="Prikaz parametara vozila uživo" /></div>
+<div class="split r" style="margin-top:60px"><Fig img="cluster" alt="Instrument tabla vozila sa brojačima" /><div class="rv"><h2>Podaci uživo, a ne pretpostavke.</h2><p>Praćenje parametara u radu vozila pokazuje ponašanje sistema onakvo kakvo ono zaista jeste.</p></div></div>
+<h2 style="margin-top:80px">Kako izgleda proces dijagnostike?</h2>{steps.map((x, i) => <div class="step rv"><b>{i + 1}</b><span>{x}</span></div>)}<div class="note">{NOTE}</div></div></section>
+<Cta h="Imate problem sa vozilom?" p="Opišite simptome i marku vozila, pa ćemo predložiti sledeći korak." b="Zatražite ponudu" />
+</Base>

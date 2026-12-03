@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Fig from '../components/Fig.astro';
+import Icon from '../components/Icon.astro';
+const f = [['Instalacija dijagnostičkog softvera', 'Instalacija i podešavanje programa za rad.'], ['Konfiguracija opreme', 'Podešavanje dijagnostičkih interfejsa i sistema.'], ['Tehnička podrška', 'Pomoć pri radu sa softverom i opremom.'], ['Priprema računara', 'Računar spreman za dijagnostiku u radionici.'], ['Prilagođeni softver', 'Razvoj alata po potrebama servisa.'], ['Digitalna servisna evidencija', 'Softverska rešenja za vođenje servisa.']];
+---
+<Base title="Softverska i tehnička rešenja" description="Instalacija i konfiguracija dijagnostičkog softvera, tehnička podrška i digitalna rešenja za autoservise.">
+<PageHead title="Softverska i tehnička rešenja" text="Podrška za autoservise i profesionalce." img="dashboard" alt="Softverska kontrolna tabla" />
+<section style="padding-top:20px"><div class="w"><div class="g3">{f.map(([t, d]) => <div class="card rv"><Icon k="s" /><h3>{t}</h3><p style="margin:0">{d}</p></div>)}</div></div></section>
+<section class="alt"><div class="w split"><div class="rv"><h2>Saradnja sa autoservisima.</h2><p>Nezavisnim servisima nudimo dodatnu tehničku podršku iz oblasti dijagnostike, elektronike i softvera, bez potrebe za širenjem sopstvene opreme.</p><a class="btn p" href="/kontakt">Postanite naš partner</a></div><Fig img="workstation" alt="Radna stanica sa dijagnostičkim softverom" /></div></section>
+</Base>

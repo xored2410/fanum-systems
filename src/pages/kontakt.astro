@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const kinds = ['Automobilska dijagnostika', 'Automobilska elektronika', 'Programiranje', 'Softverska podrška', 'Saradnja sa autoservisima', 'Ostalo'];
+---
+<Base title="Kontakt" description="Kontaktirajte FANUM SYSTEMS i predstavite nam tehnički problem ili uslugu koja vam je potrebna.">
+<PageHead title="Kontakt" text="Predstavite nam problem ili uslugu koja vam je potrebna." img="canbus" alt="Šema CAN magistrale" />
+<section style="padding-top:20px"><div class="w split" style="align-items:start">
+<form id="fm" novalidate>
+<label>Ime i prezime<input name="n" autocomplete="name" /><span class="er"></span></label>
+<label>Email<input name="e" type="email" autocomplete="email" /><span class="er"></span></label>
+<label>Telefon<input name="t" type="tel" autocomplete="tel" /><span class="er"></span></label>
+<label>Marka i model vozila (opciono)<input name="v" /></label>
+<label>Vrsta upita<select name="k">{kinds.map(x => <option>{x}</option>)}</select></label>
+<label>Poruka<textarea name="m" rows="5"></textarea><span class="er"></span></label>
+<button class="btn p" type="submit">Pošaljite upit</button><div id="ok" role="status" tabindex="-1"></div></form>
+<div class="card"><h3>Kontakt podaci</h3><p>Telefon: [BROJ TELEFONA]<br />Email: [EMAIL ADRESA]<br />Lokacija: Srbija<br />Instagram: [INSTAGRAM LINK]</p><p style="font-size:.85rem">Napomena: forma još nije povezana sa serverom ili servisom za forme, pa poruke za sada ne stižu nigde. Postavite adresu servisa u atribut action i zamenite poruku o uspehu pravim slanjem.</p></div></div></section>
+</Base>
+<script>
+const f = document.getElementById('fm') as HTMLFormElement, o = document.getElementById('ok') as HTMLElement;
+f.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value.trim();
+  const chk: [string, boolean, string][] = [['n', v('n').length > 1, 'Unesite ime i prezime.'], ['e', /^\S+@\S+\.\S+$/.test(v('e')), 'Unesite ispravnu email adresu.'], ['t', v('t').length >= 6, 'Unesite broj telefona.'], ['m', v('m').length >= 10, 'Opišite upit u najmanje 10 karaktera.']];
+  f.querySelectorAll('.er').forEach(e => (e.textContent = ''));
+  let bad = 0;
+  chk.forEach(([n, ok, msg]) => { if (!ok) { bad++; (f.elements.namedItem(n) as HTMLElement).parentElement!.querySelector('.er')!.textContent = msg; } });
+  o.style.display = 'block';
+  if (bad) { o.style.borderColor = '#ff8a8a'; o.textContent = 'Upit nije poslat. Ispravite označena polja i pokušajte ponovo.'; return; }
+  o.style.borderColor = '';
+  o.textContent = 'Forma je ispravno popunjena. Slanje još nije aktivno jer nije povezan server, pa poruka nije isporučena.';
+  o.focus();
+});
+</script>
