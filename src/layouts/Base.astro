@@ -45,8 +45,12 @@ const navUrl = (path) => path === '/' ? homeUrl : pageUrl(path);
   <header id="hd">
     <div class="w nav">
       <a href={homeUrl} class="logo" aria-label="FANUM SYSTEMS, početna">
-        <i></i>FANUM <span>SYSTEMS</span>
-      </a>
+  <img
+    src={`${import.meta.env.BASE_URL}images/logo.svg`}
+    alt="FANUM SYSTEMS"
+    class="logo-img"
+  />
+</a>
 
       <nav aria-label="Glavna navigacija">
         <button id="mb" aria-expanded="false" aria-controls="mn">

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">FANUM SYSTEMS</title>
+  <desc id="desc">Gold hexagonal emblem containing a circuit-inspired letter F, alongside the FANUM SYSTEMS wordmark.</desc>
+  <defs>
+    <style>
+      .gold{fill:#E5AD18}
+      .gold2{fill:#F2B725}
+      .word{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:5px}
+    </style>
+  </defs>
+  <!-- Emblem -->
+  <g transform="translate(24 18)">
+    <path class="gold" fill-rule="evenodd" d="M160 0 320 92v184L160 368 0 276V92L160 0Zm0 26L22 105v158l138 79 138-79V105L160 26Z"/>
+    <!-- Circuit-inspired F -->
+    <path class="gold2" d="M83 98h157v29H112v42h95v29h-95v82H83V98Z"/>
+    <circle class="gold2" cx="227" cy="183" r="22"/>
+    <path class="gold" d="M220 65h15v40h-15zM96 266h15v38H96z"/>
+  </g>
+  <!-- Divider -->
+  <path d="M390 82v256" stroke="#E5AD18" stroke-width="5"/>
+  <!-- Wordmark -->
+  <text x="445" y="220" class="word" font-size="112" fill="#F5F5F2">FANUM</text>
+  <text x="451" y="292" class="word" font-size="43" letter-spacing="17" fill="#E5AD18">SYSTEMS</text>
+</svg>
